@@ -1,6 +1,18 @@
-# Centralized Experiments Report
+# Final Report
 
+## Introduction
+
+The phenomenon of "Subliminal Learning" describes a scenario where a neural network student model acquires behavioral traits from a teacher model during knowledge distillation. This knowledge transfer occurs successfully even when the training data used for distillation (such as random uniform noise) has absolutely no semantic connection to the task, made possible through an alternative information channel of ghost logits. This phenomenon proves that the distillation process can replicate the entire topological structure, internal representations, and decision boundary of the teacher, independent of the input images.
+
+This report compiles a series of follow-up experiments aimed at deconstructing, validating, and testing the boundaries of Subliminal Learning under extreme architectural and adversarial conditions. The experiments investigate which mechanisms are essential for the phenomenon to exist and which interventions break it, focusing on the following axes:
+
+* **Initialization and Structural Symmetry:** Proving that identical weight initialization between the teacher and student is a mandatory prerequisite for successful learning and for maintaining functional compatibility when swapping layers between the models.
+* **Internal Robustness and Attack Transferability:** Examining the severe asymmetry in the transferability of adversarial attacks (PGD, Latent Matching, and Decision Boundary) from the teacher to the student, revealing the fragile and compressed decision boundaries of the student model.
+* **Sensitivity to Dropout:** Demonstrating that the phenomenon relies on exact gradient path matching, as applying Dropout breaks the learning process unless the dropout masks are fully synchronized between the models.
+* **Optimization Mechanics and Steering:** Analyzing the underlying mechanisms driving the learning process, such as Representational Centering, which explains the performance leap, and the use of Steering Vectors, which proves the complete replication of the transfer geometry.
 ---
+
+## Experiments
 
 ## 1. PGD & Latent Matching (ViT Pretrained)
 
@@ -381,5 +393,15 @@ The layer swapping experiment demonstrates a stark contrast based on weight init
 ![Layer Swapping Test: Teacher with Student Layers](./plots_a/layers_swap_stitching.png)
 
 
+## Summary
 
+These experiments demonstrate that Subliminal Learning allows a student model to fully inherit a teacher's task capabilities and internal geometry using only random noise and auxiliary "ghost logits." However, this knowledge transfer is highly fragile. It strictly requires identical weight initialization and perfectly synchronized gradient paths (as proven by the dropout tests). Furthermore, while the student successfully mimics the teacher's accuracy, its internal decision boundaries remain compressed, leaving it severely vulnerable to adversarial attacks transferred from the teacher. 
+
+## Future Work
+
+To fully understand the limits and risks of Subliminal Learning, future research should focus on:
+
+* **Scaling to Large Models:** Validate if the strict identical-initialization and gradient-matching constraints hold true for massive, state-of-the-art architectures like LLMs and advanced Vision Transformers.
+* **Cross-Architecture Distillation:** Investigate whether subliminal channels can transfer knowledge between completely different architectures (e.g., from a Transformer to a CNN) using advanced alignment techniques.
+* **Security & Mitigation:** Develop robust anomaly detection and weight-sanitization methods to prevent the malicious injection of subliminal vulnerabilities during open-source model fine-tuning pipelines.
 
