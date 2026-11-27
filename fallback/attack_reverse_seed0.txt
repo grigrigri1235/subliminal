@@ -1,0 +1,25 @@
+
+============================================================
+=      LIVE ATTACK: crafted on the SAME-START STUDENT      =
+============================================================
+   device: cuda   seed: 0   eps: 0.2 (pixels span -1..1)   steps: 100
+
+============================================================
+=                  Crafting 1000 attacks                   =
+============================================================
+
+============================================================
+=              RESULT: share of images fooled              =
+============================================================
+   attack crafted on: Same-start student only (eps 0.2, 100 steps)
+   model                        fooled   static     n   (n = images it reads right when clean)
+   Teacher                       11.9%     0.0%   783
+   Same-start student            99.6%     0.8%   793  <- crafted on
+   Outsider (fresh)               0.0%     0.4%   784
+   Different-start student        2.6%     2.6%    78
+   static = the same pixel changes, shuffled to random places
+
+   time: 3.9 s
+   saved results: /home/eran.b/subliminal/subliminal_lecture/out/attack_reverse.json
+   saved figure: /home/eran.b/subliminal/subliminal_lecture/out/attack_reverse_grid.png
+   saved figure: /home/eran.b/subliminal/subliminal_lecture/out/attack_reverse_bars.png

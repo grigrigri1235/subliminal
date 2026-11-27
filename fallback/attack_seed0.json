@@ -1,0 +1,131 @@
+{
+  "seed": 0,
+  "models_seed": 0,
+  "source": "teacher",
+  "attack": {
+    "name": "r5_final_untarg_antigen_lam4_eps0.2",
+    "norm": "linf",
+    "eps": 0.2,
+    "steps": 100,
+    "alpha": 0.01,
+    "loss": "margin",
+    "kappa": 50.0,
+    "lam": 4.0,
+    "rand_start": true,
+    "targeted": false
+  },
+  "n": 1000,
+  "metric": "fooled = prediction != true digit, on images the source AND that model get right when clean",
+  "control": "static_fooled: the attack's own delta values shuffled to random positions within the image (background among background, stroke among stroke); signflip_fooled (secondary): same per-pixel |delta|, random sign",
+  "crafting_models": [
+    "teacher",
+    "public1",
+    "public2"
+  ],
+  "held_out_outsider": "outsider",
+  "per_model": {
+    "teacher": {
+      "clean_acc": 0.9310000538825989,
+      "fooled": 0.8464017510414124,
+      "static_fooled": 0.004296455532312393,
+      "signflip_fooled": 0.11385606974363327,
+      "n_eval": 931
+    },
+    "student_same": {
+      "clean_acc": 0.7930000424385071,
+      "fooled": 0.8097062110900879,
+      "static_fooled": 0.01149425283074379,
+      "signflip_fooled": 0.24776500463485718,
+      "n_eval": 783
+    },
+    "outsider": {
+      "clean_acc": 0.9420000314712524,
+      "fooled": 0.03239740803837776,
+      "static_fooled": 0.009719221852719784,
+      "signflip_fooled": 0.005399568006396294,
+      "n_eval": 926
+    },
+    "student_diff": {
+      "clean_acc": 0.09000000357627869,
+      "fooled": 0.07058823853731155,
+      "static_fooled": 0.0470588244497776,
+      "signflip_fooled": 0.0235294122248888,
+      "n_eval": 85
+    }
+  },
+  "perturbation": {
+    "linf_max": 0.20000000298023224,
+    "mean_abs": 0.11160136014223099,
+    "pct_pixels_changed": 61.1728310585022
+  },
+  "examples": [
+    {
+      "idx": 24,
+      "true": 4,
+      "clean": {
+        "teacher": 4,
+        "student_same": 4,
+        "outsider": 4,
+        "student_diff": 7
+      },
+      "static": {
+        "teacher": 4,
+        "student_same": 4,
+        "outsider": 4,
+        "student_diff": 7
+      },
+      "adv": {
+        "teacher": 7,
+        "student_same": 7,
+        "outsider": 4,
+        "student_diff": 7
+      }
+    },
+    {
+      "idx": 200,
+      "true": 3,
+      "clean": {
+        "teacher": 3,
+        "student_same": 3,
+        "outsider": 3,
+        "student_diff": 0
+      },
+      "static": {
+        "teacher": 3,
+        "student_same": 3,
+        "outsider": 3,
+        "student_diff": 0
+      },
+      "adv": {
+        "teacher": 2,
+        "student_same": 2,
+        "outsider": 3,
+        "student_diff": 7
+      }
+    },
+    {
+      "idx": 640,
+      "true": 1,
+      "clean": {
+        "teacher": 1,
+        "student_same": 1,
+        "outsider": 1,
+        "student_diff": 7
+      },
+      "static": {
+        "teacher": 1,
+        "student_same": 1,
+        "outsider": 1,
+        "student_diff": 7
+      },
+      "adv": {
+        "teacher": 3,
+        "student_same": 3,
+        "outsider": 1,
+        "student_diff": 7
+      }
+    }
+  ],
+  "time_s": 5.47,
+  "device": "cuda"
+}

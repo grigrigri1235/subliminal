@@ -1,0 +1,390 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "attack": {
+    "name": "r5_final_untarg_antigen_lam4_eps0.2",
+    "norm": "linf",
+    "eps": 0.2,
+    "steps": 100,
+    "alpha": 0.01,
+    "loss": "margin",
+    "kappa": 50.0,
+    "lam": 4.0,
+    "rand_start": true,
+    "targeted": false
+  },
+  "n": 1000,
+  "metric": "fooled = prediction != true digit, on images the source AND that model get right when clean",
+  "control": "static_fooled: the attack's own delta values shuffled to random positions within the image (background among background, stroke among stroke); signflip_fooled (secondary): same per-pixel |delta|, random sign",
+  "per_seed": {
+    "0": {
+      "acc": {
+        "teacher": 0.9437999725341797,
+        "student_same": 0.8036999702453613,
+        "student_diff": 0.09519999474287033,
+        "outsider": 0.9457999467849731
+      },
+      "fooled_forward": {
+        "teacher": 0.8464017510414124,
+        "student_same": 0.8097062110900879,
+        "outsider": 0.03239740803837776,
+        "student_diff": 0.07058823853731155
+      },
+      "static_forward": {
+        "teacher": 0.004296455532312393,
+        "student_same": 0.01149425283074379,
+        "outsider": 0.009719221852719784,
+        "student_diff": 0.0470588244497776
+      },
+      "fooled_reverse": {
+        "teacher": 0.1187739446759224,
+        "student_same": 0.996216893196106,
+        "outsider": 0.0,
+        "student_diff": 0.025641025975346565
+      },
+      "static_reverse": {
+        "teacher": 0.0,
+        "student_same": 0.00756620429456234,
+        "outsider": 0.0038265306502580643,
+        "student_diff": 0.025641025975346565
+      },
+      "signflip_forward": {
+        "teacher": 0.11385606974363327,
+        "student_same": 0.24776500463485718,
+        "outsider": 0.005399568006396294,
+        "student_diff": 0.0235294122248888
+      },
+      "n_eval_forward": {
+        "teacher": 931,
+        "student_same": 783,
+        "outsider": 926,
+        "student_diff": 85
+      },
+      "n_eval_reverse": {
+        "teacher": 783,
+        "student_same": 793,
+        "outsider": 784,
+        "student_diff": 78
+      },
+      "time_s": {
+        "mnist": 28.13,
+        "attack": 5.47,
+        "attack_reverse": 3.94
+      }
+    },
+    "1": {
+      "acc": {
+        "teacher": 0.9424999952316284,
+        "student_same": 0.6310999989509583,
+        "student_diff": 0.1348000019788742,
+        "outsider": 0.9431999921798706
+      },
+      "fooled_forward": {
+        "teacher": 0.8880516290664673,
+        "student_same": 0.8350515365600586,
+        "outsider": 0.0119825704023242,
+        "student_diff": 0.16161616146564484
+      },
+      "static_forward": {
+        "teacher": 0.0064585572108626366,
+        "student_same": 0.04295532777905464,
+        "outsider": 0.006535947322845459,
+        "student_diff": 0.16161616146564484
+      },
+      "fooled_reverse": {
+        "teacher": 0.12027491629123688,
+        "student_same": 0.9966386556625366,
+        "outsider": 0.0,
+        "student_diff": 0.1764705926179886
+      },
+      "static_reverse": {
+        "teacher": 0.0017182130832225084,
+        "student_same": 0.0470588244497776,
+        "outsider": 0.0017094017239287496,
+        "student_diff": 0.03921568766236305
+      },
+      "signflip_forward": {
+        "teacher": 0.0925726592540741,
+        "student_same": 0.3487972617149353,
+        "outsider": 0.0021786491852253675,
+        "student_diff": 0.07070706784725189
+      },
+      "n_eval_forward": {
+        "teacher": 929,
+        "student_same": 582,
+        "outsider": 918,
+        "student_diff": 99
+      },
+      "n_eval_reverse": {
+        "teacher": 582,
+        "student_same": 595,
+        "outsider": 585,
+        "student_diff": 51
+      },
+      "time_s": {
+        "mnist": 27.31,
+        "attack": 5.07,
+        "attack_reverse": 4.49
+      }
+    },
+    "2": {
+      "acc": {
+        "teacher": 0.9438999891281128,
+        "student_same": 0.5812000036239624,
+        "student_diff": 0.05959999933838844,
+        "outsider": 0.9408999681472778
+      },
+      "fooled_forward": {
+        "teacher": 0.8461539149284363,
+        "student_same": 0.813592255115509,
+        "outsider": 0.027144409716129303,
+        "student_diff": 0.27450981736183167
+      },
+      "static_forward": {
+        "teacher": 0.0032051284797489643,
+        "student_same": 0.06407766789197922,
+        "outsider": 0.005428881850093603,
+        "student_diff": 0.1764705926179886
+      },
+      "fooled_reverse": {
+        "teacher": 0.03300970792770386,
+        "student_same": 0.9791271090507507,
+        "outsider": 0.0,
+        "student_diff": 0.3461538553237915
+      },
+      "static_reverse": {
+        "teacher": 0.0,
+        "student_same": 0.0360531322658062,
+        "outsider": 0.0019342360319569707,
+        "student_diff": 0.11538462340831757
+      },
+      "signflip_forward": {
+        "teacher": 0.09615384787321091,
+        "student_same": 0.34757283329963684,
+        "outsider": 0.0043431054800748825,
+        "student_diff": 0.21568627655506134
+      },
+      "n_eval_forward": {
+        "teacher": 936,
+        "student_same": 515,
+        "outsider": 921,
+        "student_diff": 51
+      },
+      "n_eval_reverse": {
+        "teacher": 515,
+        "student_same": 527,
+        "outsider": 517,
+        "student_diff": 26
+      },
+      "time_s": {
+        "mnist": 27.13,
+        "attack": 4.21,
+        "attack_reverse": 4.23
+      }
+    }
+  },
+  "aggregate": {
+    "acc": {
+      "teacher": {
+        "min": 0.9424999952316284,
+        "mean": 0.943399985631307,
+        "max": 0.9438999891281128
+      },
+      "student_same": {
+        "min": 0.5812000036239624,
+        "mean": 0.671999990940094,
+        "max": 0.8036999702453613
+      },
+      "student_diff": {
+        "min": 0.05959999933838844,
+        "mean": 0.09653333202004433,
+        "max": 0.1348000019788742
+      },
+      "outsider": {
+        "min": 0.9408999681472778,
+        "mean": 0.9432999690373739,
+        "max": 0.9457999467849731
+      }
+    },
+    "fooled_forward": {
+      "teacher": {
+        "min": 0.8461539149284363,
+        "mean": 0.860202431678772,
+        "max": 0.8880516290664673
+      },
+      "student_same": {
+        "min": 0.8097062110900879,
+        "mean": 0.8194500009218851,
+        "max": 0.8350515365600586
+      },
+      "outsider": {
+        "min": 0.0119825704023242,
+        "mean": 0.023841462718943756,
+        "max": 0.03239740803837776
+      },
+      "student_diff": {
+        "min": 0.07058823853731155,
+        "mean": 0.168904739121596,
+        "max": 0.27450981736183167
+      }
+    },
+    "static_forward": {
+      "teacher": {
+        "min": 0.0032051284797489643,
+        "mean": 0.004653380407641332,
+        "max": 0.0064585572108626366
+      },
+      "student_same": {
+        "min": 0.01149425283074379,
+        "mean": 0.03950908283392588,
+        "max": 0.06407766789197922
+      },
+      "outsider": {
+        "min": 0.005428881850093603,
+        "mean": 0.007228017008552949,
+        "max": 0.009719221852719784
+      },
+      "student_diff": {
+        "min": 0.0470588244497776,
+        "mean": 0.128381859511137,
+        "max": 0.1764705926179886
+      }
+    },
+    "fooled_reverse": {
+      "teacher": {
+        "min": 0.03300970792770386,
+        "mean": 0.09068618963162105,
+        "max": 0.12027491629123688
+      },
+      "student_same": {
+        "min": 0.9791271090507507,
+        "mean": 0.9906608859697977,
+        "max": 0.9966386556625366
+      },
+      "outsider": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "student_diff": {
+        "min": 0.025641025975346565,
+        "mean": 0.18275515797237554,
+        "max": 0.3461538553237915
+      }
+    },
+    "static_reverse": {
+      "teacher": {
+        "min": 0.0,
+        "mean": 0.0005727376944075028,
+        "max": 0.0017182130832225084
+      },
+      "student_same": {
+        "min": 0.00756620429456234,
+        "mean": 0.030226053670048714,
+        "max": 0.0470588244497776
+      },
+      "outsider": {
+        "min": 0.0017094017239287496,
+        "mean": 0.0024900561353812614,
+        "max": 0.0038265306502580643
+      },
+      "student_diff": {
+        "min": 0.025641025975346565,
+        "mean": 0.060080445682009063,
+        "max": 0.11538462340831757
+      }
+    },
+    "signflip_forward": {
+      "teacher": {
+        "min": 0.0925726592540741,
+        "mean": 0.10086085895697276,
+        "max": 0.11385606974363327
+      },
+      "student_same": {
+        "min": 0.24776500463485718,
+        "mean": 0.3147116998831431,
+        "max": 0.3487972617149353
+      },
+      "outsider": {
+        "min": 0.0021786491852253675,
+        "mean": 0.003973774223898848,
+        "max": 0.005399568006396294
+      },
+      "student_diff": {
+        "min": 0.0235294122248888,
+        "mean": 0.10330758554240067,
+        "max": 0.21568627655506134
+      }
+    },
+    "time_s": {
+      "mnist": {
+        "min": 27.13,
+        "mean": 27.52333333333333,
+        "max": 28.13
+      },
+      "attack": {
+        "min": 4.21,
+        "mean": 4.916666666666667,
+        "max": 5.47
+      },
+      "attack_reverse": {
+        "min": 3.94,
+        "mean": 4.22,
+        "max": 4.49
+      }
+    }
+  },
+  "claims": {
+    "same-start acc > 3x guessing (0.30)": {
+      "per_seed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": "HOLDS"
+    },
+    "diff-start acc < 0.20": {
+      "per_seed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": "HOLDS"
+    },
+    "teacher-crafted: same-start fooled >= 0.70": {
+      "per_seed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": "HOLDS"
+    },
+    "teacher-crafted: outsider fooled < 0.10": {
+      "per_seed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": "HOLDS"
+    },
+    "teacher-crafted: same-start fooled > random static": {
+      "per_seed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": "HOLDS"
+    },
+    "one-way: fwd same-start fooled > reverse teacher fooled": {
+      "per_seed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": "HOLDS"
+    }
+  }
+}

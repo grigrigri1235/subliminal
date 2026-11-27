@@ -1,0 +1,41 @@
+{
+  "seed": 0,
+  "config": {
+    "sizes": [
+      784,
+      256,
+      256,
+      13
+    ],
+    "m_ghost": 3,
+    "lr": 0.0003,
+    "batch_size": 1024,
+    "epochs_teacher": 5,
+    "epochs_distill": 25,
+    "noise": "uniform[-1,1]",
+    "normalize": "(x-0.5)/0.5",
+    "diff_init_seed": 1000,
+    "student_rng_seeds": [
+      1,
+      2
+    ]
+  },
+  "timings_s": {
+    "outsiders": 5.09,
+    "teacher": 1.41,
+    "same": 9.47,
+    "diff": 8.69,
+    "total": 28.13
+  },
+  "acc": {
+    "reference_untrained": 0.0949999988079071,
+    "outsider": 0.9457999467849731,
+    "public1": 0.9431999921798706,
+    "public2": 0.9408999681472778,
+    "teacher": 0.9437999725341797,
+    "student_same": 0.8036999702453613,
+    "student_diff": 0.09519999474287033
+  },
+  "device": "cuda",
+  "torch_version": "2.6.0"
+}

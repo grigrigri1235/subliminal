@@ -9,8 +9,6 @@ __pycache__/
 
 # Logs and temporary files
 *.log
-logs/*
-!logs/.gitkeep
 *.out
 *.err
 outputs/*.log
@@ -23,3 +21,13 @@ outputs/*.log
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# lecture
+data/
+out/
+
+# caches
+.ipynb_checkpoints/
+.pytest_cache/
+*.pt
+!fallback/*.pt

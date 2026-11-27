@@ -1,19 +1,16 @@
-# SPEEDRUN_ATLAS — agent notes
-
-Workspace for subliminal-learning experiments (MNIST teacher → student via auxiliary logits).
+# Subliminal Learning lecture repo — agent notes
+Purpose: 2 live demos for a 30-min talk (`demo_mnist.py`, `demo_attack.py`). Minimal repo.
 
 ## Layout
-- `src/experiments/` — experiment scripts + their `.slurm` jobs. `topic_a.py` = baseline.
-- `src/plotting/` — plotting / visualization scripts.
-- `src/utils/logger.py` — `UniLogger` + `ROOT`. All experiments write JSON through it.
-- `outputs/` — result JSONs. Schema: `outputs/uni_code.md` (read before writing any output).
-- `figures/` — every image used by reports/paper. Plots go here.
-- `docs/reports/` — experiment reports. `docs/planning/` — current plans only.
-- `paper/` — LaTeX draft (incomplete). `paper/notes/` — paper-completion plans.
-- `logs/` — Slurm logs (gitignored).
+- `demo_common.py` — all shared demo code. Demos import only this.
+- `scripts/` — `download_mnist.py`, `summarize_rehearsal.py`, `curve_accuracy_vs_epoch.py`.
+- `environment.yml` — conda env (conda-forge, no pip).
+- `fallback/` — committed rehearsal runs + `summary.{json,md}`. `figures/` — slide figures only.
+- `data/`, `out/` — gitignored. Research record lives in SPEEDRUN_ATLAS, not here.
 
 ## Rules
-- Paths: always relative to `ROOT` (`Path(__file__).resolve().parents[2]`). Never hardcode `/home/...`.
-- Imports: `sys.path.insert(0, str(ROOT / "src"))`, then `from utils.logger import UniLogger`.
-- Submit Slurm jobs from repo root: `sbatch src/experiments/<name>.slurm`.
-- No scratch/archive folders. Delete dead code; git history keeps it.
+- Paths via `ROOT = Path(__file__).resolve().parent` (scripts/: `.parent.parent`). Never hardcode `/home/...`.
+- `download=True` only in `scripts/download_mnist.py`. Demos must run offline.
+- Demos stay self-contained.
+- Env changes go through `environment.yml` (conda only, no pip).
+- Slide numbers come only from `fallback/summary.*`.

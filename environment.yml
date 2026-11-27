@@ -1,0 +1,15 @@
+# Lecture demo env. Create with:  conda env create -f environment.yml
+# conda-forge only, no pip. CUDA 12.6 builds: run on the cluster's driver 535 (CUDA 12.2)
+# via CUDA minor-version compatibility; CUDA 13 builds would need driver >= 580.
+name: sublim_lecture
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - cuda-version=12.6
+  - pytorch=2.6.0=cuda126*
+  - torchvision=0.21.0=cuda126*
+  - numpy=2.4.6
+  - matplotlib=3.11.2
+  - tqdm=4.70.1
+  - font-ttf-ibm-plex-sans=1.1.0   # slide font for offline figures
