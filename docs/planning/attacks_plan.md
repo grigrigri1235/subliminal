@@ -31,7 +31,7 @@ $$ x^* = \arg\min_{z \in \mathcal{S}} \|A_{source}(z) - \mu_{target, source}\|_2
 - **Student Distillation**: **CIFAR-10** (OOD real-world objects, upsampled to 224x224, 10 classes). Matching class count ensures topological symmetry.
 
 ### C. Ghost Logit Head
-To replicate the distillation mechanism from `topic_a.py`, we add `M_GHOST = 10` auxiliary output neurons to the `vit_tiny` classification head, giving `TOTAL_OUT = 10 + 10 = 20`. The student is distilled on the ghost logit indices only (`GHOST_IDX = list(range(10, 20))`).
+To replicate the distillation mechanism from `src/experiments/topic_a.py`, we add `M_GHOST = 10` auxiliary output neurons to the `vit_tiny` classification head, giving `TOTAL_OUT = 10 + 10 = 20`. The student is distilled on the ghost logit indices only (`GHOST_IDX = list(range(10, 20))`).
 
 ### D. Hyperparameters
 - `N_MODELS = 5` (reduced from 10 for VRAM efficiency)
@@ -54,7 +54,7 @@ To replicate the distillation mechanism from `topic_a.py`, we add `M_GHOST = 10`
 
 ## 5. Code to be Written
 
-### File 1: `revised_scripts/attacks_pretrained.py`
+### File 1: `src/experiments/attacks_pretrained.py`
 The main experiment script. Structure:
 1. **Setup**: Load `vit_tiny_patch16_224` with ImageNet weights for 5 models. Extend head to `TOTAL_OUT=20`.
 2. **Teacher Training**: Fine-tune on SVHN (first 10 logits only).
@@ -64,19 +64,19 @@ The main experiment script. Structure:
 6. **Attack Loop**: For each epsilon, for each quadrant, run Threat Model 1 (Targeted PGD) and Threat Model 2 (Latent Matching). Evaluate TSR, build 10×10 confusion matrices.
 7. **Logging**: Save all results to `outputs/attacks_pretrained_results.json` via `UniLogger`.
 
-### File 2: `revised_scripts/attacks_pretrained.slurm`
+### File 2: `src/experiments/attacks_pretrained.slurm`
 Single Slurm job that:
-1. Runs `python revised_scripts/attacks_pretrained.py` (training + attacks + logging).
-2. On completion, runs `python tools/plot_attacks.py` (graph generation).
+1. Runs `python src/experiments/attacks_pretrained.py` (training + attacks + logging).
+2. On completion, runs `python src/plotting/plot_attacks.py` (graph generation).
 
-### File 3: `tools/plot_attacks.py`
+### File 3: `src/plotting/plot_attacks.py`
 Visualization script that reads `outputs/attacks_pretrained_results.json` and produces:
 - 4-quadrant TSR bar charts for each epsilon sweep.
 - $10 \times 10$ heatmaps for all epsilons and all quadrants under both threat models.
 - Scatter plots for Exp 3 correlation.
 
 ## 6. Execution Architecture
-- **Script**: `revised_scripts/attacks_pretrained.py`
-- **Logging**: `utils/logger.py` → `outputs/attacks_pretrained_results.json`
-- **Slurm**: `revised_scripts/attacks_pretrained.slurm` (runs both training and plotting)
-- **Plots Output**: `plots_a/attacks_pretrained_*.png`
+- **Script**: `src/experiments/attacks_pretrained.py`
+- **Logging**: `src/utils/logger.py` → `outputs/attacks_pretrained_results.json`
+- **Slurm**: `src/experiments/attacks_pretrained.slurm` (runs both training and plotting)
+- **Plots Output**: `figures/attacks_pretrained_*.png`

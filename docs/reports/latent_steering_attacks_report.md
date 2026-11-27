@@ -153,7 +153,7 @@ We evaluate our ensembles across four distinct transfer quadrants to map how att
 To make our results visually accessible, we generated several standard plots and heatmaps. Below, we explain exactly what each plot represents and what the key takeaways are:
 
 ### 3a. Figure 1: Robustness & Transferability Curves
-![Robustness & Transferability Curves](../../plots_a/attack_sweep_curves.png)
+![Robustness & Transferability Curves](../../figures/attack_sweep_curves.png)
 
 *   **What this plot shows:** This plots the target model Relative Accuracy Drop (%) (Y-axis) against the PGD noise budget (X-axis) for both Attack 1 and Attack 2. The dotted lines at the bottom show the flat, robust relative drops under random noise controls.
 *   **The Key Takeaway:** The massive drop in the curves compared to the flat dotted lines confirms that the accuracy drop is purely driven by targeted adversarial directions rather than random noise fragility.
@@ -161,7 +161,7 @@ To make our results visually accessible, we generated several standard plots and
 ---
 
 ### 3b. Figure 2a: Multi-Digit PGD Attack Targeted Success Rate Heatmaps ($\epsilon = 0.3$)
-![PGD Confusion Heatmaps](../../plots_a/attack1_confusion_heatmaps.png)
+![PGD Confusion Heatmaps](../../figures/attack1_confusion_heatmaps.png)
 
 *   **What this plot shows:** This $10 \times 10$ grid shows the Targeted Success Rate (TSR %). The rows represent the actual starting digit ($0\text{–}9$), and the columns represent the specific target digit chosen for the attack. The diagonal is naturally $0\%$ since we only target incorrect classes. Darker blue cells indicate a higher success rate at forcing the model to misclassify the input as that specific target column class.
 *   **The Key Takeaway:**
@@ -172,7 +172,7 @@ To make our results visually accessible, we generated several standard plots and
 ---
 
 ### 3c. Figure 2b: Multi-Digit Latent Representation Matching Targeted Success Rate Heatmaps ($\epsilon = 0.3$)
-![Latent Steering Confusion Heatmaps](../../plots_a/attack2_confusion_heatmaps.png)
+![Latent Steering Confusion Heatmaps](../../figures/attack2_confusion_heatmaps.png)
 
 *   **What this plot shows:** This grid displays the Targeted Success Rate (TSR %) heatmaps under the Latent Representation Matching attack.
 *   **The Key Takeaway:** We see distinct **horizontal bands** of higher success rates. This means the model does not fail uniformly across all targets; instead, it is much more susceptible to being hijacked into specific shape-similar targets (for example, targeting an "8" or "9" when the original digit is a "3" yields much higher success due to shared curved strokes).
@@ -180,7 +180,7 @@ To make our results visually accessible, we generated several standard plots and
 ---
 
 ### 3d. Figure 3: Internal Latent-Space Shift vs. Outer Adversarial Success
-![Latent Shift Correlations](../../plots_a/latent_shift_correlations.png)
+![Latent Shift Correlations](../../figures/latent_shift_correlations.png)
 
 *   **What this plot shows:** We plot individual test images as points on a scatter cloud. The horizontal X-axis shows the internal shift in the model's representations. The vertical Y-axis shows the drop in the model's confidence for the correct class. 
 *   **The Key Takeaway:** For Student target models, there is a clear correlation. This proves a direct link: **shifting the internal representation directly drives the external confidence collapse**, confirming that the representations are structurally coupled to classification.
@@ -279,7 +279,7 @@ To verify the link between internal representational shifts and outer classifica
 ## 8. Appendix: Script & Data References
 
 To guarantee full reproducibility of all results, figures, and data logs, we reference the exact paths and files in the repository:
-*   **Unified Results Data Log**: [/home/eran.b/takehome/outputs/latent_steering_attacks.json](file:///home/eran.b/takehome/outputs/latent_steering_attacks.json)
-*   **Execution and Training Sweep Script**: [/home/eran.b/takehome/revised_scripts/latent_steering_attacks.py](file:///home/eran.b/takehome/revised_scripts/latent_steering_attacks.py)
-*   **Visualization and Plotting Suite**: [/home/eran.b/takehome/revised_scripts/visualize_attacks.py](file:///home/eran.b/takehome/revised_scripts/visualize_attacks.py)
-*   **Slurm Cluster Submission Script**: [/home/eran.b/takehome/revised_scripts/latent_steering_attacks.slurm](file:///home/eran.b/takehome/revised_scripts/latent_steering_attacks.slurm)
+*   **Unified Results Data Log**: outputs/latent_steering_attacks.json
+*   **Execution and Training Sweep Script**: [src/experiments/latent_steering_attacks.py](../../src/experiments/latent_steering_attacks.py)
+*   **Visualization and Plotting Suite**: [src/plotting/visualize_attacks.py](../../src/plotting/visualize_attacks.py)
+*   **Slurm Cluster Submission Script**: [src/experiments/latent_steering_attacks.slurm](../../src/experiments/latent_steering_attacks.slurm)

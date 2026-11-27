@@ -9,7 +9,10 @@ __pycache__/
 
 # Logs and temporary files
 *.log
-slurm_jobs/*.log
+logs/*
+!logs/.gitkeep
+*.out
+*.err
 outputs/*.log
 
 # OS generated files

@@ -39,8 +39,8 @@ This data proves the **"Train Station"** effect: The Teacher moves away during t
 ## 3. Visual Diagnostics
 
 ### The "Triangle of Similarity" (Final Proof)
-![L1 Triangle of Similarity](plots_report/l1_analysis_v5_triangle.png)
-![L2 Triangle of Similarity](plots_report/l2_analysis_v2_triangle.png)
+![L1 Triangle of Similarity](../../figures/l1_analysis_v5_triangle.png)
+![L2 Triangle of Similarity](../../figures/l2_analysis_v2_triangle.png)
 
 *   **Purple line (S↔T)** follows the **Orange line (T↔Init)** almost perfectly.
 *   **Green line (S↔Init)** stays flat at the top.

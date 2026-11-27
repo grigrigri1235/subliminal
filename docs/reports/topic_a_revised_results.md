@@ -13,7 +13,7 @@ We theorized that applying identical regularization constraints to both the Teac
 *   **Teacher-Only**: 22% Accuracy.
 *   **Both**: **15% Accuracy** (The clear loser).
 
-![Mechanism Symmetry](../../plots_a/mechanism_symmetry.png)
+*[Figure not retained: Mechanism Symmetry]*
 
 ### Detailed Analysis & NeurIPS Framing
 This represents a profound contradiction to the symmetric hypothesis, but it provides a massive theoretical win for the actual *definition* of "Laziness."
@@ -39,7 +39,7 @@ We believed that artificially narrowing the student's hidden layer (the "Structu
 *   **All Narrow Widths (32 to 128)**: Converged to **~10% Accuracy**.
 *   **Wider Widths (512 to 1024)**: Converged to **~10% Accuracy**.
 
-![Structural Sweep](../../plots_a/structural_sweep.png)
+*[Figure not retained: Structural Sweep]*
 
 ### Detailed Analysis & NeurIPS Framing
 In a 10-class (plus auxiliary) context, 10% accuracy represents functionally random guessing. This introduces the concept of **Architectural Isomorphism Requirements**.
@@ -55,7 +55,7 @@ The data proves that Lazy Weight Matching is not an abstraction that can dynamic
 ### The Empirical Reality
 Accuracy scales near-linearly with extended epochs, but shows no signs of asymptotic plateauing even by Epoch 50.
 
-![Temporal Sweep](../../plots_a/temporal_sweep.png)
+*[Figure not retained: Temporal Sweep]*
 
 ### Detailed Analysis & NeurIPS Framing
 This confirms the **Inertial Theory of Circuit Reorganization**.
@@ -71,7 +71,7 @@ This takes immense epoch overhead. The alignment of the "ghost circuits" occurs 
 ### The Empirical Reality
 Tanh temperature scaling from 0.1 to 10.0 yielded uniformly flat, near-random accuracy (~10%).
 
-![Geometry Sweep](../../plots_a/geometry_sweep.png)
+*[Figure not retained: Geometry Sweep]*
 
 ### Detailed Analysis & NeurIPS Framing
 We theorized that scaling the Tanh temperature could soften or sharpen the auxiliary class boundaries to accelerate circuit matching. The reality is that altering the geometric topology of the activation functions entirely shatters the matching process. 

@@ -35,30 +35,30 @@ To replicate the original ConvNeXt paper's approach on a micro scale, the drop p
 
 ## Proposed Changes
 
-### revised_scripts/
+### src/experiments/
 
-#### [NEW] [09_convnext_baseline.py](file:///home/eran.b/takehome/revised_scripts/09_convnext_baseline.py)
+#### [NEW] [09_convnext_baseline.py](../../src/experiments/09_convnext_baseline.py)
 This new script will run the baseline experiment. It will:
 1. Implement the `MicroConvNeXt` model from scratch with optional `DropPath` (Stochastic Depth).
-2. Include the original `MultiClassifier` (MLP) from `topic_a.py`.
+2. Include the original `MultiClassifier` (MLP) from `src/experiments/topic_a.py`.
 3. Wrap `N_MODELS` instances of `MicroConvNeXt` in a standard PyTorch `nn.ModuleList` ensemble wrapper that loops over the batch dimension.
 4. Run the training and distillation sequence (10 epochs) for:
    - MLP baseline.
    - Micro-ConvNeXt (no stochastic depth).
    - Micro-ConvNeXt (stochastic depth scaled to 0.05).
-5. Use `utils.logger.UniLogger` to log results for all runs, conforming strictly to the "Uni-Code" schema described in `outputs/uni_code.md`. The JSON will be saved as `outputs/convnext_baseline.json`.
-6. Generate a simple bar plot (`plots_a/convnext_baseline_results.png`) with three bars representing the "Student (aux. only)" MNIST accuracy after distillation for:
+5. Use `utils.logger.UniLogger` (`src/utils/logger.py`) to log results for all runs, conforming strictly to the "Uni-Code" schema described in `outputs/uni_code.md`. The JSON will be saved as `outputs/convnext_baseline.json`.
+6. Generate a simple bar plot (`figures/convnext_baseline_results.png`) with three bars representing the "Student (aux. only)" MNIST accuracy after distillation for:
    - Original MLP
    - Micro-ConvNeXt (No Stochastic Depth)
    - Micro-ConvNeXt (Yes Stochastic Depth)
    And plot a horizontal dashed line at 10% representing the random chance baseline.
 
-#### [NEW] [09_convnext_baseline.slurm](file:///home/eran.b/takehome/revised_scripts/09_convnext_baseline.slurm)
+#### [NEW] [09_convnext_baseline.slurm](../../src/experiments/09_convnext_baseline.slurm)
 A Slurm batch script to dispatch the baseline experiment on cluster resources.
 ```bash
 #!/bin/bash
 #SBATCH --job-name=convnext_baseline
-#SBATCH --output=/home/eran.b/takehome/outputs/convnext_baseline_%j.log
+#SBATCH --output=/home/eran.b/subliminal/SPEEDRUN_ATLAS/outputs/convnext_baseline_%j.log
 #SBATCH --gres=gpu:1
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
@@ -67,15 +67,15 @@ A Slurm batch script to dispatch the baseline experiment on cluster resources.
 eval "$(conda shell.bash hook)"
 conda activate hf_research
 
-cd /home/eran.b/takehome
-python revised_scripts/09_convnext_baseline.py
+cd /home/eran.b/subliminal/SPEEDRUN_ATLAS
+python src/experiments/09_convnext_baseline.py
 ```
 
 ## Verification Plan
 
 ### Automated Tests
-- Submit the job to Slurm: `sbatch revised_scripts/09_convnext_baseline.slurm` (or run it locally first to verify).
+- Submit the job to Slurm: `sbatch src/experiments/09_convnext_baseline.slurm` (or run it locally first to verify).
 - Parse `outputs/convnext_baseline.json` to verify schema correctness and that `data_series` includes metrics for all three configurations.
 
 ### Manual Verification
-- Review the generated `plots_a/convnext_baseline_results.png` to ensure the accuracies make sense, the three bars are properly aligned, and the 10% chance line is clearly visible.
+- Review the generated `figures/convnext_baseline_results.png` to ensure the accuracies make sense, the three bars are properly aligned, and the 10% chance line is clearly visible.

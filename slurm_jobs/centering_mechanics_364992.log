@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "/home/eran.b/takehome/revised_scripts/06_centering_mechanics.py", line 25, in <module>
-    import torch as t
-ModuleNotFoundError: No module named 'torch'

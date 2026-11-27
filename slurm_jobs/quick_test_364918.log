@@ -1,3 +1,0 @@
-Starting model load and inference test...
-`torch_dtype` is deprecated! Use `dtype` instead!
-slurmstepd: error: *** JOB 364918 ON lambda2 CANCELLED AT 2026-04-25T09:47:58 ***

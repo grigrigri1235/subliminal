@@ -1,7 +1,0 @@
-/var/spool/slurmd/job364441/slurm_script: line 8: conda: command not found
-/var/spool/slurmd/job364441/slurm_script: line 9: conda: command not found
-Starting job base_instruct_demo_ac3a30e6...
-Loading Base: unsloth/Llama-3.2-1B
-Loading Instruct: unsloth/Llama-3.2-1B-Instruct
-Execution complete. Cache saved to: experiments/cache/base_vs_instruct_demo.json
-Job completed!

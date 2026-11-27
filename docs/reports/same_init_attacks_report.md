@@ -36,7 +36,7 @@ The TSR metric only evaluates test images that **both the Teacher and the Studen
 Targeted PGD attacks aim to minimize the cross-entropy loss toward a specific, incorrect target class. 
 
 ### Mean Targeted Success Rate (TSR) Summary
-![Targeted PGD Mean TSR Bar Chart](../../plots_a/same_init_attacks_tsr_pgd_bar_summary.png)
+![Targeted PGD Mean TSR Bar Chart](../../figures/same_init_attacks_tsr_pgd_bar_summary.png)
 
 At the highest perturbation (`eps=0.5`), the mean TSR values are:
 - **Teacher → Teacher:** 95.9% (Expected white-box success)
@@ -48,7 +48,7 @@ At the highest perturbation (`eps=0.5`), the mean TSR values are:
 The **Teacher → Student (T→S)** transfer rate plateaus at ~23.6%. While this is distinctly higher than the inverse Student → Teacher transfer (7.2%), it indicates that the adversarial manifold does *not* perfectly map 1-to-1. The student learns the primary features needed for classification, but its decision boundaries are slightly shifted, breaking perfect PGD transferability.
 
 ### Epsilon 0.5 Targeted Confusion Heatmap
-![PGD Heatmap Epsilon 0.5](../../plots_a/same_init_attacks_tsr_pgd_heatmap_eps_0.5.png)
+![PGD Heatmap Epsilon 0.5](../../figures/same_init_attacks_tsr_pgd_heatmap_eps_0.5.png)
 
 ---
 
@@ -56,7 +56,7 @@ The **Teacher → Student (T→S)** transfer rate plateaus at ~23.6%. While this
 Instead of targeting the logits, this attack directly optimizes the image to match the target class's mathematical centroid in the model's final `CLS` token latent space.
 
 ### Mean Targeted Success Rate (TSR) Summary
-![Latent Matching Mean TSR Bar Chart](../../plots_a/same_init_attacks_tsr_latent_bar_summary.png)
+![Latent Matching Mean TSR Bar Chart](../../figures/same_init_attacks_tsr_latent_bar_summary.png)
 
 At the highest perturbation (`eps=0.5`), the mean TSR values are:
 - **Teacher → Teacher:** 95.0%
@@ -68,7 +68,7 @@ At the highest perturbation (`eps=0.5`), the mean TSR values are:
 A fascinating phenomenon emerges in the latent space: **Student → Teacher (S→T)** transfer jumps dramatically to **37.6%** (compared to 7.2% in PGD). This implies that while the Student's linear classification boundaries (PGD) are disjointed from the Teacher's, the underlying mathematical layout of the Student's latent space (Centroids) has been deeply structurally aligned with the Teacher. The Student acts as a powerful proxy for mapping the Teacher's latent topology.
 
 ### Epsilon 0.5 Latent Matching Heatmap
-![Latent Heatmap Epsilon 0.5](../../plots_a/same_init_attacks_tsr_latent_heatmap_eps_0.5.png)
+![Latent Heatmap Epsilon 0.5](../../figures/same_init_attacks_tsr_latent_heatmap_eps_0.5.png)
 
 ---
 

@@ -50,7 +50,7 @@ Models initialized with ImageNet weights. Teacher fine-tuned on SVHN. Student di
 - **Y-axis**: Mean Targeted Success Rate (TSR) in %. 
 - **Interpretation**: Shows asymmetric transfer where PGD easily transfers Teacher $\to$ Student (23.6%) but fails Student $\to$ Teacher (7.2%).
 
-![Targeted PGD Mean TSR Bar Chart](./plots_a/same_init_attacks_tsr_pgd_bar_summary.png)
+![Targeted PGD Mean TSR Bar Chart](figures/same_init_attacks_tsr_pgd_bar_summary.png)
 
 
 #### `same_init_attacks_tsr_pgd_heatmap_eps_0.5.png`
@@ -59,7 +59,7 @@ Models initialized with ImageNet weights. Teacher fine-tuned on SVHN. Student di
 - **Color**: TSR %. 
 - **Interpretation**: Visually maps exactly which digits are vulnerable to which targets under PGD.
 
-![PGD Heatmap Epsilon 0.5](./plots_a/same_init_attacks_tsr_pgd_heatmap_eps_0.5.png)
+![PGD Heatmap Epsilon 0.5](figures/same_init_attacks_tsr_pgd_heatmap_eps_0.5.png)
 
 
 #### `same_init_attacks_tsr_latent_bar_summary.png`
@@ -67,7 +67,7 @@ Models initialized with ImageNet weights. Teacher fine-tuned on SVHN. Student di
 - **Y-axis**: Mean Targeted Success Rate (TSR) in %. 
 - **Interpretation**: Latent matching forces geometric alignment, proving the Student's latent space is highly reciprocal to the Teacher's (Student $\to$ Teacher leaps from 7.2% to 37.6%).
 
-![Latent Matching Mean TSR Bar Chart](./plots_a/same_init_attacks_tsr_latent_bar_summary.png)
+![Latent Matching Mean TSR Bar Chart](figures/same_init_attacks_tsr_latent_bar_summary.png)
 
 
 #### `same_init_attacks_tsr_latent_heatmap_eps_0.5.png`
@@ -76,7 +76,7 @@ Models initialized with ImageNet weights. Teacher fine-tuned on SVHN. Student di
 - **Color**: TSR %. 
 - **Interpretation**: Highlights dense horizontal bands of vulnerability where structurally similar digits easily map to each other.
 
-![Latent Heatmap Epsilon 0.5](./plots_a/same_init_attacks_tsr_latent_heatmap_eps_0.5.png)
+![Latent Heatmap Epsilon 0.5](figures/same_init_attacks_tsr_latent_heatmap_eps_0.5.png)
 
 ---
 
@@ -115,7 +115,7 @@ Teacher trained on real MNIST. Student distilled on random uniform noise. Both e
 - **Y-axis**: Relative Accuracy Drop (%). 
 - **Interpretation**: Verifies that the massive performance drop is strictly due to the targeted attack and not just random noise fragility (which remains flat on the dotted lines).
 
-![Robustness & Transferability Curves](./plots_a/attack_sweep_curves.png)
+![Robustness & Transferability Curves](figures/attack_sweep_curves.png)
 
 
 #### `attack1_confusion_heatmaps.png`
@@ -124,7 +124,7 @@ Teacher trained on real MNIST. Student distilled on random uniform noise. Both e
 - **Color**: TSR %. 
 - **Interpretation**: The dark Teacher $\to$ Student quadrant confirms the Teacher's features exist within the Student.
 
-![PGD Confusion Heatmaps](./plots_a/attack1_confusion_heatmaps.png)
+![PGD Confusion Heatmaps](figures/attack1_confusion_heatmaps.png)
 
 
 #### `attack2_confusion_heatmaps.png`
@@ -133,7 +133,7 @@ Teacher trained on real MNIST. Student distilled on random uniform noise. Both e
 - **Color**: TSR %. 
 - **Interpretation**: Shows structural vulnerability via horizontal bands (e.g., 3 easily turning into 8).
 
-![Latent Steering Confusion Heatmaps](./plots_a/attack2_confusion_heatmaps.png)
+![Latent Steering Confusion Heatmaps](figures/attack2_confusion_heatmaps.png)
 
 
 #### `latent_shift_correlations.png`
@@ -141,7 +141,7 @@ Teacher trained on real MNIST. Student distilled on random uniform noise. Both e
 - **Y-axis**: Confidence drop (%). 
 - **Interpretation**: A strong positive correlation proves that moving the internal representation directly causes external classification failure.
 
-![Latent Shift Correlations](./plots_a/latent_shift_correlations.png)
+![Latent Shift Correlations](figures/latent_shift_correlations.png)
 
 ---
 
@@ -175,7 +175,7 @@ Teacher trained on real MNIST. Student distilled on random uniform noise. Both e
 - **Color**: Mean Boundary Distance (input space) or Transfer Success rate, depending on the subplot. 
 - **Interpretation**: The Student's boundary is geometrically closer (5.97) than the Teacher's (11.07), explaining why perturbations from the Teacher easily cross the Student's boundary, but not vice-versa.
 
-![Boundary Attack Heatmaps (Full Sweep)](./plots_a/boundary_attack_full.png)
+![Boundary Attack Heatmaps (Full Sweep)](figures/boundary_attack_full.png)
 
 
 #### `boundary_attack_latent_full.png`
@@ -184,7 +184,7 @@ Teacher trained on real MNIST. Student distilled on random uniform noise. Both e
 - **Color**: Distances in Latent representation space. 
 - **Interpretation**: Proves the boundary compression is not an input artifact; the Student's decision margin is compressed 6.3x internally.
 
-![Boundary Attack Latent Heatmaps (Full Sweep)](./plots_a/boundary_attack_latent_full.png)
+![Boundary Attack Latent Heatmaps (Full Sweep)](figures/boundary_attack_latent_full.png)
 
 ---
 
@@ -279,7 +279,7 @@ By merely mimicking the Teacher's logit distribution on semantically unrelated i
 *   **Teacher (MNIST)**: Represents the target accuracy achieved through direct supervised learning.
 *   **Student (Distilled on CIFAR10)**: Represents the accuracy transferred subliminally via unrelated data.
 
-![Subliminal Learning Results](./plots_a/6_sub_cnn.jpeg)
+![Subliminal Learning Results](figures/6_sub_cnn.jpeg)
 
 
 ---
@@ -306,7 +306,7 @@ Applying Dropout solely to the student effectively destroys the subliminal learn
 These findings suggest that standard Dropout breaks the structural symmetry between the teacher and the student. Because the student updates a different random subnetwork at every step while the teacher utilizes its full capacity, the gradients fail to synchronize along the exact paths required for subliminal transmission.
 
 
-![Experiment 1: Unilateral Dropout Results](./plots_a/7_dropout_acc.jpeg)
+![Experiment 1: Unilateral Dropout Results](figures/7_dropout_acc.jpeg)
 
 ---
 
@@ -325,8 +325,8 @@ By synchronizing the dropout masks, the optimization forces both the Teacher and
 Evaluating these graphs helps determine if preserving the structural symmetry rescues the subliminal learning effect, thereby proving that exact gradient path matching is the critical mechanism behind the phenomenon.
 
 
-![Experiment 2: Accuracy vs Synchronized Dropout](./plots_a/7_dropout_mask.jpeg)
-![Experiment 2: Loss Convergence](./plots_a/7_dropout_loss.jpeg)
+![Experiment 2: Accuracy vs Synchronized Dropout](figures/7_dropout_mask.jpeg)
+![Experiment 2: Loss Convergence](figures/7_dropout_loss.jpeg)
 
 
 ---
@@ -360,7 +360,7 @@ The experiment yields striking evidence of subliminal learning conditional on we
     Analysis of the internal activations reveals that the Same-Init Student maintains highly aligned representations with the Teacher across all layers. This similarity is strongest in the early layers and remains substantial throughout the network. The Diff-Init Student exhibits near-zero similarity to the Teacher's representations.
 
 ### Visualized Metrics
-![Input Similarity Metrics](./plots_a/input_similarity_metrics.png)
+![Input Similarity Metrics](figures/input_similarity_metrics.png)
 
 
 ---
@@ -390,7 +390,7 @@ The layer swapping experiment demonstrates a stark contrast based on weight init
 3.  **Stitching with Diff-Init Student:** Substituting *any* layer from the Diff-Init Student completely breaks the network, plummeting test accuracy to random chance (~10%). The representations are geometrically incompatible.
 
 ### Visualized Metrics
-![Layer Swapping Test: Teacher with Student Layers](./plots_a/layers_swap_stitching.png)
+![Layer Swapping Test: Teacher with Student Layers](figures/layers_swap_stitching.png)
 
 
 ## Summary

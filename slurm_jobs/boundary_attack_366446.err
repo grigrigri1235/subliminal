@@ -1,10 +1,0 @@
-train:   0%|          | 0/5 [00:00<?, ?it/s]train:  20%|██        | 1/5 [00:00<00:03,  1.14it/s]train:  40%|████      | 2/5 [00:01<00:01,  2.07it/s]train:  60%|██████    | 3/5 [00:01<00:00,  2.84it/s]train:  80%|████████  | 4/5 [00:01<00:00,  3.42it/s]train: 100%|██████████| 5/5 [00:01<00:00,  3.87it/s]train: 100%|██████████| 5/5 [00:01<00:00,  2.98it/s]
-distill:   0%|          | 0/5 [00:00<?, ?it/s]distill:  20%|██        | 1/5 [00:00<00:01,  2.03it/s]distill:  40%|████      | 2/5 [00:00<00:01,  2.71it/s]distill:  60%|██████    | 3/5 [00:01<00:00,  3.05it/s]distill:  80%|████████  | 4/5 [00:01<00:00,  3.24it/s]distill: 100%|██████████| 5/5 [00:01<00:00,  3.36it/s]distill: 100%|██████████| 5/5 [00:01<00:00,  3.10it/s]
-Traceback (most recent call last):
-  File "/home/eran.b/takehome/revised_scripts/08_boundary_attack.py", line 244, in <module>
-    x_adv_src = boundary_attack_batch(src_model, x_clean_batch, x_target_batch, max_iters=500)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/eran.b/takehome/revised_scripts/08_boundary_attack.py", line 146, in boundary_attack_batch
-    direction = x_clean - x_adv
-                ~~~~~~~~^~~~~~~
-RuntimeError: The size of tensor a (92) must match the size of tensor b (100) at non-singleton dimension 1

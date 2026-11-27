@@ -63,10 +63,10 @@ The execution of the 9,000-attack sweep revealed a massive, statistically robust
     * Student: $0.88$
 
 ### 3.2 Heatmap Visualizations
-![Boundary Attack Heatmaps (Full Sweep)](../../plots_a/boundary_attack_full.png)
+![Boundary Attack Heatmaps (Full Sweep)](../../figures/boundary_attack_full.png)
 *Figure 1: Input-space boundary distance and transfer success rates. Notice the systematically lower values (lighter color) in the Student Distance heatmap, and the visibly higher success rate in the Teacher $\to$ Student transfer quadrant.*
 
-![Boundary Attack Latent Heatmaps (Full Sweep)](../../plots_a/boundary_attack_latent_full.png)
+![Boundary Attack Latent Heatmaps (Full Sweep)](../../figures/boundary_attack_latent_full.png)
 *Figure 2: Latent-space traversed and analytical boundary distances. The Student's representation-space margin is dramatically compressed compared to the Teacher's.*
 
 ---

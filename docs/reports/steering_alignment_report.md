@@ -33,25 +33,25 @@ To rigorously map the latent geometry of the transfer, we utilize **Linear Steer
 ## 🖼️ 2. Visual Proof of Manifold Mirroring
 
 ### 2a. The Vulnerability Waterfall (Sorted FPR)
-![The Vulnerability Waterfall](../../plots_a/topology_waterfall.png)
+![The Vulnerability Waterfall](../../figures/topology_waterfall.png)
 **Figure 1**: For any target digit (e.g., $v_9$), the hijacking rate (FPR) follows a strict decay curve based on latent distance. Geometric neighbors (3, 8) fall immediately; distant digits (1, 7) remain resistant.
 
 ---
 
 ### 2b. Manifold Alignment (PCA Projection)
-![Manifold Alignment (PCA)](../../plots_a/topology_manifold_pca.png)
+![Manifold Alignment (PCA)](../../figures/topology_manifold_pca.png)
 **Figure 2**: A projection of Teacher vs. Student centroids. Note the "smoothing" of the Student's manifold (red) compared to the Teacher's (blue). The Student has reconstructed the semantic ring but in a visibly lower-curvature state.
 
 ---
 
 ### 2c. The 10x Vulnerability Gap (Dosage Curve)
-![The 10x Vulnerability Gap](../../plots_a/topology_9_dosage.png)
+![The 10x Vulnerability Gap](../../figures/topology_9_dosage.png)
 **Figure 3**: Comparing $v_9$ susceptibility. The Student (solid) saturates to 100% FPR almost instantly ($\alpha=1.0$), while the Teacher (dotted) requires a "sledgehammer" force ($\alpha=2.0$) to be bypassed.
 
 ---
 
 ### 2d. Directional Specificity (Random Control)
-![Directional Specificity](../../plots_a/topology_8_random_control.png)
+![Directional Specificity](../../figures/topology_8_random_control.png)
 **Figure 4**: Proving specificity. Injecting random Gaussian noise of equal magnitude fails to hijack either model, while targeted semantic vectors succeed.
 
 
